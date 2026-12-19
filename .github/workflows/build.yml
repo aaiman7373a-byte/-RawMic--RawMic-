@@ -17,16 +17,15 @@ jobs:
           distribution: 'temurin'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.2'
       - name: Generate Project and Build APK
         run: |
           bash setup.sh
-          gradle assembleDebug
+          wget -q https://gradle.org
+          unzip -q gradle-8.2-bin.zip
+          ./gradle-8.2/bin/gradle assembleDebug
       - name: Upload RawMic APK
         uses: actions/upload-artifact@v4
         with:
           name: RawMic-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+concurrency: 
